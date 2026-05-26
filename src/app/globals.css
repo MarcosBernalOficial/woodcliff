@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* ── THEME TOKENS ── */
+@theme inline {
+  --font-family-brand: var(--font-main), sans-serif;
+  --font-family-serif: var(--font-main), sans-serif;
+  --font-family-sans:  var(--font-main), sans-serif;
+}
+
+/* ── FONT VARIABLES ── */
+:root {
+  --font-family-brand: var(--font-main), Montserrat, sans-serif;
+  --font-family-serif: var(--font-main), Montserrat, sans-serif;
+  --font-family-sans:  var(--font-body), Raleway, sans-serif;
+}
+
+/* ── LIGHT ── */
+:root {
+  --bg:    #F7F4F0;
+  --bg2:   #EDE8E1;
+  --surf:  #FFFFFF;
+  --text:  #1E1B17;
+  --mid:   #625D57;
+  --soft:  #9A9490;
+  --acc:   #9A7B5E;
+  --acc-l: #F5EDE4;
+  --bdr:   rgba(30,27,23,.10);
+  --bds:   #DDD8D0;
+  --sh:    0 4px 20px rgba(30,27,23,.08);
+  --tr:    .22s ease;
+}
+
+/* ── DARK ── */
+[data-theme="dark"] {
+  --bg:    #131210;
+  --bg2:   #1B1A17;
+  --surf:  #201F1C;
+  --text:  #EAE5DC;
+  --mid:   #8A8580;
+  --soft:  #5E5A56;
+  --acc:   #C4A07A;
+  --acc-l: #251F17;
+  --bdr:   rgba(234,229,220,.09);
+  --bds:   #2A2825;
+  --sh:    0 4px 20px rgba(0,0,0,.45);
+}
+
+/* ── BASE ── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: var(--font-family-sans);
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 300;
+  line-height: 1.5;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  transition: background var(--tr), color var(--tr);
+}
+button { cursor: pointer; font-family: var(--font-family-sans); border: none; background: none; }
+input, textarea, select { font-family: var(--font-family-sans); font-weight: 400; }
+img { display: block; max-width: 100%; }
+
+/* ── ANIMATIONS ── */
+@keyframes fu {
+  from { opacity: 0; transform: translateY(9px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes su {
+  from { transform: translateY(36px); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes toastUp {
+  from { transform: translateX(-50%) translateY(70px); }
+  to   { transform: translateX(-50%) translateY(0); }
+}
